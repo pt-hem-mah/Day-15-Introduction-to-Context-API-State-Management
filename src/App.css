@@ -1,38 +1,192 @@
-.App {
+/* Container */
+.todo-container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
   text-align: center;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Light Theme */
+.todo-container.light {
+  background: #fdfdfd;
+  color: #333;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Dark Theme */
+.todo-container.dark {
+  background: #222;
+  color: #eee;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Heading */
+.todo-container h1 {
+  margin-bottom: 20px;
+}
+
+/* Input section */
+.input-section {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-section input {
+  padding: 8px;
+  width: 70%;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+.input-section button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.input-section button:hover {
+  background-color: #218838;
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Light mode tasks */
+.light .task-item {
+  background: #ffe6e6;
+  color: #000;
+}
+
+.light .task-item.completed {
+  background: #d4edda;
+  color: #555;
+  text-decoration: line-through;
+}
+
+/* Dark mode tasks */
+.dark .task-item {
+  background: #333;
+  color: #fff;
+}
+
+.dark .task-item.completed {
+  background: #2a4d2a;
+  color: #ccc;
+  text-decoration: line-through;
+}
+
+.task-item input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.task-item span {
+  flex-grow: 1;
+  text-align: left;
+}
+
+/* Buttons */
+.delete-btn,
+.edit-btn {
+  border: none;
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Light mode buttons */
+.light .delete-btn {
+  background: red;
+  color: #fff;
+}
+
+.light .edit-btn {
+  background: orange;
+  color: #fff;
+}
+
+/* Dark mode buttons */
+.dark .delete-btn {
+  background: #990000;
+  color: #fff;
+}
+
+.dark .edit-btn {
+  background: #cc8400;
+  color: #000;
+}
+
+.delete-btn:hover,
+.edit-btn:hover {
+  opacity: 0.8;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filters button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #e0e0e0;
+}
+
+.filters button.active {
+  background: #007bff;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Empty message */
+.empty {
+  margin-top: 20px;
+  color: #777;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Theme button */
+.theme-btn {
+  margin-bottom: 15px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.light .theme-btn {
+  background: #333;
+  color: #fff;
+}
+
+.dark .theme-btn {
+  background: #eee;
+  color: #000;
 }
